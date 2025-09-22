@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SANDBOX - Build & Showcase | Aretaxia</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon">↗</div>
+        <span class="logo-text">Aretaxia</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="#" class="nav-link dropdown">Community <span class="dropdown-arrow">▼</span></a>
+        <a href="#" class="nav-link dropdown">Resources <span class="dropdown-arrow">▼</span></a>
+        <a href="#" class="nav-link dropdown">Opportunities <span class="dropdown-arrow">▼</span></a>
+      </nav>
+      <div class="user-actions">
+        <button id="headerChat" class="icon-button" title="Chat">💬</button>
+        <div class="icon-button">🔔</div>
+        <button id="authBtn" class="btn btn-small">Sign in</button>
+        <div class="profile-pic" id="authAvatar" title="" style="display:none"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="sandbox-hero">
+    <div class="container">
+      <div class="hero-copy">
+        <h1 class="section-title">The Sandbox</h1>
+        <p class="hero-lead">Showcase what you're building. Share a demo video, get feedback, and post progress updates with attachments.</p>
+      </div>
+      <div class="hero-actions">
+        <input id="sbSearch" class="input" type="text" placeholder="Search projects by title, tags, skills...">
+        <select id="sbCategory" class="input">
+          <option value="">All categories</option>
+          <option>Design</option>
+          <option>Development</option>
+          <option>Marketing</option>
+          <option>AI/ML</option>
+          <option>Other</option>
+        </select>
+        <button id="sbClear" class="btn">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="sandbox-main">
+    <div class="container">
+      <!-- Tabs -->
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="explore" role="tab" aria-selected="true">Explore</button>
+        <button class="tab" data-tab="new" role="tab" aria-selected="false">New Project</button>
+        <button class="tab" data-tab="mine" role="tab" aria-selected="false">My Projects</button>
+        <button class="tab" data-tab="bookmarks" role="tab" aria-selected="false">Bookmarks</button>
+      </div>
+
+      <!-- Explore -->
+      <section id="tab-explore" class="tab-panel active" role="tabpanel">
+        <header class="section-head">
+          <h2 class="section-kicker">Current projects in The Sandbox</h2>
+          <p class="section-sub">Have a look at ongoing projects. Open one to find updates, roles and more. Reach out to anyone you find interesting.</p>
+        </header>
+        <div class="filters">
+          <select id="sbSort" class="input">
+            <option value="trending">Trending</option>
+            <option value="latest">Latest</option>
+            <option value="most-upvoted">Most upvoted</option>
+          </select>
+          <select id="sbStatus" class="input">
+            <option value="">Any status</option>
+            <option value="idea">Idea</option>
+            <option value="building">Building</option>
+            <option value="launched">Launched</option>
+          </select>
+        </div>
+        <div id="projectsGrid" class="grid"></div>
+      </section>
+
+      <!-- New Project -->
+      <section id="tab-new" class="tab-panel" role="tabpanel">
+        <form id="newProjectForm" class="card form-card">
+          <h3>Share a new project</h3>
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Title</label>
+              <input required name="title" class="input" type="text" placeholder="e.g., AI video explainer">
+            </div>
+            <div class="form-field">
+              <label>Category</label>
+              <select required name="category" class="input">
+                <option>Design</option>
+                <option>Development</option>
+                <option>Marketing</option>
+                <option>AI/ML</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Status</label>
+              <select required name="status" class="input">
+                <option value="idea">Idea</option>
+                <option value="building">Building</option>
+                <option value="launched">Launched</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Demo video URL (YouTube/Vimeo or MP4)</label>
+              <input name="video" class="input" type="url" placeholder="https://www.youtube.com/watch?v=...">
+            </div>
+            <div class="form-field full">
+              <label>Short description</label>
+              <textarea required name="description" class="input" rows="5" placeholder="What are you building? Who is it for? What's next?"></textarea>
+            </div>
+            <div class="form-field full">
+              <label>Tags (comma-separated)</label>
+              <input name="tags" class="input" type="text" placeholder="e.g., react, productivity, ai">
+            </div>
+            <div class="form-field full">
+              <label>Skills/Stack (comma-separated)</label>
+              <input name="skills" class="input" type="text" placeholder="e.g., nextjs, tailwind, openai">
+            </div>
+            <div class="form-field full">
+              <label>Collaborators (comma-separated names)</label>
+              <input name="collabs" class="input" type="text" placeholder="e.g., Alice, Bob">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">Publish project</button>
+            <div id="newProjectMsg" class="form-message" aria-live="polite"></div>
+          </div>
+        </form>
+      </section>
+
+      <!-- My Projects -->
+      <section id="tab-mine" class="tab-panel" role="tabpanel">
+        <div id="myProjects" class="grid"></div>
+      </section>
+
+      <!-- Bookmarks -->
+      <section id="tab-bookmarks" class="tab-panel" role="tabpanel">
+        <div id="myBookmarks" class="grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="projectTitle">
+    <div class="modal-content project-modal">
+      <button id="closeProject" class="modal-close">✕</button>
+      <div id="projectDetail" class="project-detail"></div>
+      <div class="project-updates">
+        <h3>Updates</h3>
+        <div id="updatesList" class="updates-thread"></div>
+        <form id="addUpdateForm" class="card form-card">
+          <input type="hidden" name="projectId">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label>Update text</label>
+              <textarea required name="text" class="input" rows="4" placeholder="What changed? Progress, learnings, blockers..."></textarea>
+            </div>
+            <div class="form-field full">
+              <label>Attachment URLs (comma-separated)</label>
+              <input name="attachments" class="input" type="text" placeholder="Links to images, docs, tweets, etc.">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">Add update</button>
+            <div id="addUpdateMsg" class="form-message" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="authTitle">
+    <div class="modal-content" style="width:min(460px,92vw)">
+      <button class="modal-close" id="closeAuth">✕</button>
+      <h3 id="authTitle">Welcome</h3>
+      <p class="section-sub" style="margin:6px 0 12px">Sign in to publish projects and post updates.</p>
+      <form id="authForm" class="stack">
+        <label>Email</label>
+        <input class="input" type="email" name="email" placeholder="you@example.com" required />
+        <label>Password</label>
+        <input class="input" type="password" name="password" placeholder="••••••••" required />
+        <div class="form-actions">
+          <button id="authSignIn" class="btn" type="submit">Sign in</button>
+          <button id="authSignUp" class="btn" type="button">Create account</button>
+          <div id="authMsg" class="form-message" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Chat UI -->
+  <aside id="chatDrawer" class="chat-drawer" aria-hidden="true" role="dialog" aria-labelledby="chatTitle">
+    <div class="chat-panel">
+    <div class="chat-header">
+      <div class="chat-peer">
+        <div id="chatPeerAvatar" class="chat-avatar">?</div>
+        <div>
+          <div id="chatPeerName" class="chat-name">Direct Messages</div>
+          <div id="chatPeerSub" class="chat-sub">You’re chatting with <span id="chatTitle">—</span></div>
+        </div>
+      </div>
+      <button id="chatClose" class="modal-close">✕</button>
+    </div>
+    <div class="chat-body">
+      <div class="chat-sidebar">
+        <div class="chat-start">
+          <form id="chatStartForm">
+            <input id="chatStartEmail" class="input" type="email" placeholder="Start chat by email" />
+            <button class="btn btn-small" type="submit">Start</button>
+          </form>
+        </div>
+        <div id="chatConvos" class="chat-convos"></div>
+      </div>
+      <div class="chat-thread">
+        <div class="chat-topbar">
+          <div class="chat-search">
+            <input id="chatUserSearch" class="input" type="text" placeholder="Search for members" />
+            <div id="chatUserResults" class="chat-results" hidden></div>
+          </div>
+        </div>
+        <div id="chatThread" class="chat-messages"></div>
+        <div class="chat-input">
+          <div id="chatError" class="form-message" style="align-self:center"></div>
+          <textarea id="chatInput" class="input" rows="2" placeholder="Write a message..."></textarea>
+          <button id="chatSend" class="btn">Send</button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </aside>
+
+  <!-- Supabase and Auth scripts -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script>
+    // Fallback to jsDelivr if unpkg is blocked or slow
+    (function(){
+      if (typeof supabase === 'undefined') {
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+        s.onload = function(){
+          if (window.ensureSb) window.ensureSb();
+        };
+        document.currentScript.parentNode.insertBefore(s, document.currentScript.nextSibling);
+      }
+    })();
+  </script>
+  <script src="supabase.js"></script>
+  <script src="auth.js"></script>
+  <script src="chat.js"></script>
+  <script src="sandbox.js"></script>
+</body>
+</html>

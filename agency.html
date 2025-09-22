@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGENCY - Hire & Work | Aretaxia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">↗</div>
+                <span class="logo-text">Aretaxia</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#" class="nav-link dropdown">Community <span class="dropdown-arrow">▼</span></a>
+                <a href="#" class="nav-link dropdown">Resources <span class="dropdown-arrow">▼</span></a>
+                <a href="#" class="nav-link dropdown">Opportunities <span class="dropdown-arrow">▼</span></a>
+            </nav>
+            <div class="user-actions">
+                <button id="headerChat" class="icon-button" title="Chat">💬</button>
+                <div class="icon-button">🔔</div>
+                <button id="authBtn" class="btn btn-small">Sign in</button>
+                <div class="profile-pic" id="authAvatar" title="" style="display:none"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="agency-hero">
+        <div class="container">
+            <div class="hero-copy">
+                <h1 class="section-title">Aretaxia Agency</h1>
+                <p class="hero-lead">Hire talented freelancers or find your next gig. Post jobs, apply, and manage proposals — all in one place.</p>
+            </div>
+            <div class="hero-actions">
+                <input id="globalSearch" class="input" type="text" placeholder="Search jobs or freelancers...">
+                <button id="clearSearch" class="btn">Clear</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="agency-main">
+        <div class="container">
+            <!-- Tabs -->
+            <div class="tabs" role="tablist">
+                <button class="tab active" data-tab="jobs" role="tab" aria-selected="true">Browse Jobs</button>
+                <button class="tab" data-tab="freelancers" role="tab" aria-selected="false">Freelancers</button>
+                <button class="tab" data-tab="post" role="tab" aria-selected="false">Post a Job</button>
+                <button class="tab" data-tab="proposals" role="tab" aria-selected="false">My Proposals</button>
+            </div>
+
+            <!-- Jobs -->
+            <section id="tab-jobs" class="tab-panel active" role="tabpanel">
+                <div class="filters">
+                    <select id="jobCategoryFilter" class="input">
+                        <option value="">All categories</option>
+                        <option>Design</option>
+                        <option>Development</option>
+                        <option>Marketing</option>
+                        <option>Finance</option>
+                        <option>Other</option>
+                    </select>
+                    <select id="jobBudgetFilter" class="input">
+                        <option value="">Any budget</option>
+                        <option value="lt500">Under $500</option>
+                        <option value="500-2000">$500 - $2,000</option>
+                        <option value="gt2000">Over $2,000</option>
+                    </select>
+                    <select id="jobTypeFilter" class="input">
+                        <option value="">Any type</option>
+                        <option value="fixed">Fixed-price</option>
+                        <option value="hourly">Hourly</option>
+                    </select>
+                </div>
+                <div id="jobsList" class="grid"></div>
+            </section>
+
+            <!-- Freelancers -->
+            <section id="tab-freelancers" class="tab-panel" role="tabpanel">
+                <div class="filters">
+                    <select id="freelancerCategoryFilter" class="input">
+                        <option value="">All categories</option>
+                        <option>Design</option>
+                        <option>Development</option>
+                        <option>Marketing</option>
+                        <option>Finance</option>
+                        <option>Other</option>
+                    </select>
+                    <select id="freelancerRateFilter" class="input">
+                        <option value="">Any rate</option>
+                        <option value="lt25">Under $25/hr</option>
+                        <option value="25-75">$25 - $75/hr</option>
+                        <option value="gt75">Over $75/hr</option>
+                    </select>
+                </div>
+                <div id="freelancersList" class="grid"></div>
+            </section>
+
+            <!-- Post a Job -->
+            <section id="tab-post" class="tab-panel" role="tabpanel">
+                <form id="postJobForm" class="card form-card">
+                    <h3>Post a new job</h3>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label>Title</label>
+                            <input required name="title" class="input" type="text" placeholder="e.g., Landing page redesign">
+                        </div>
+                        <div class="form-field">
+                            <label>Category</label>
+                            <select required name="category" class="input">
+                                <option>Design</option>
+                                <option>Development</option>
+                                <option>Marketing</option>
+                                <option>Finance</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label>Type</label>
+                            <select required name="type" class="input">
+                                <option value="fixed">Fixed-price</option>
+                                <option value="hourly">Hourly</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label>Budget (USD)</label>
+                            <input required name="budget" class="input" type="number" min="1" placeholder="e.g., 1500">
+                        </div>
+                        <div class="form-field full">
+                            <label>Description</label>
+                            <textarea required name="description" class="input" rows="6" placeholder="Describe the project, scope, deliverables..."></textarea>
+                        </div>
+                        <div class="form-field full">
+                            <label>Skills (comma-separated)</label>
+                            <input name="skills" class="input" type="text" placeholder="e.g., Figma, React, Tailwind">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn" type="submit">Post job</button>
+                        <div id="postJobMessage" class="form-message" aria-live="polite"></div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Proposals -->
+            <section id="tab-proposals" class="tab-panel" role="tabpanel">
+                <div id="proposalsList" class="stack"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Apply Modal -->
+    <div id="applyModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="applyTitle">
+        <div class="modal-content">
+            <button class="modal-close" id="closeApply">✕</button>
+            <h3 id="applyTitle">Apply to job</h3>
+            <form id="applyForm" class="stack">
+                <input type="hidden" name="jobId">
+                <label>Cover letter</label>
+                <textarea required name="cover" class="input" rows="6" placeholder="Tell the client why you're a great fit"></textarea>
+                <label>Bid (USD)</label>
+                <input required name="bid" class="input" type="number" min="1" placeholder="e.g., 1200">
+                <button class="btn" type="submit">Submit proposal</button>
+                <div id="applyMessage" class="form-message" aria-live="polite"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="authTitle">
+        <div class="modal-content" style="width:min(460px,92vw)">
+            <button class="modal-close" id="closeAuth">✕</button>
+            <h3 id="authTitle">Welcome</h3>
+            <p class="section-sub" style="margin:6px 0 12px">Sign in to post jobs and apply to jobs.</p>
+            <form id="authForm" class="stack">
+                <label>Email</label>
+                <input class="input" type="email" name="email" placeholder="you@example.com" required />
+                <label>Password</label>
+                <input class="input" type="password" name="password" placeholder="••••••••" required />
+                <div class="form-actions">
+                    <button id="authSignIn" class="btn" type="submit">Sign in</button>
+                    <button id="authSignUp" class="btn" type="button">Create account</button>
+                    <div id="authMsg" class="form-message" aria-live="polite"></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Supabase and Auth scripts -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script>
+      (function(){
+        if (typeof supabase === 'undefined') {
+          var s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+          s.onload = function(){ if (window.ensureSb) window.ensureSb(); };
+          document.currentScript.parentNode.insertBefore(s, document.currentScript.nextSibling);
+        }
+      })();
+    </script>
+    <!-- Global Chat UI -->
+    <aside id="chatDrawer" class="chat-drawer" aria-hidden="true" role="dialog" aria-labelledby="chatTitle">
+        <div class="chat-header">
+            <h3 id="chatTitle">Direct Messages</h3>
+            <button id="chatClose" class="modal-close">✕</button>
+        </div>
+        <div class="chat-body">
+            <div class="chat-sidebar">
+                <div class="chat-start">
+                    <form id="chatStartForm">
+                        <input id="chatStartEmail" class="input" type="email" placeholder="Start chat by email" />
+                        <button class="btn btn-small" type="submit">Start</button>
+                    </form>
+                </div>
+                <div id="chatConvos" class="chat-convos"></div>
+            </div>
+            <div class="chat-thread">
+                <div class="chat-topbar">
+                    <div class="chat-search">
+                        <input id="chatUserSearch" class="input" type="text" placeholder="Search for members" />
+                        <div id="chatUserResults" class="chat-results" hidden></div>
+                    </div>
+                </div>
+                <div id="chatThread" class="chat-messages"></div>
+                <div class="chat-input">
+                    <textarea id="chatInput" class="input" rows="2" placeholder="Write a message..."></textarea>
+                    <button id="chatSend" class="btn">Send</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <script src="supabase.js"></script>
+    <script src="auth.js"></script>
+    <script src="chat.js"></script>
+    <script src="agency.js"></script>
+</body>
+</html>

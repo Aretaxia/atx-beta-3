@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aretaxia - Entrepreneurial Ecosystem</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">↗</div>
+                <span class="logo-text">Aretaxia</span>
+            </div>
+            
+            <nav class="nav">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link dropdown">Community <span class="dropdown-arrow">▼</span></a>
+                <a href="#" class="nav-link dropdown">Resources <span class="dropdown-arrow">▼</span></a>
+                <a href="#" class="nav-link dropdown">Opportunities <span class="dropdown-arrow">▼</span></a>
+            </nav>
+            
+            <div class="user-actions">
+                <button id="headerChat" class="icon-button" title="Chat">💬</button>
+                <div class="icon-button">🔔</div>
+                <button id="authBtn" class="btn btn-small">Sign in</button>
+                <div class="profile-pic" id="authAvatar" title="" style="display:none"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="banner-content">
+            <div class="banner-streaks"></div>
+        </div>
+    </section>
+
+    <!-- Core Platforms Section -->
+    <section class="core-platforms">
+        <div class="container">
+            <h2 class="section-title">Core Platforms</h2>
+            <div class="section-description">
+                <p>Explore platforms inside the ecosystem:</p>
+                <p>Each platform is dedicated to a core stage in the entrepreneurial journey. The platforms contain resources and tools for that stage.</p>
+            </div>
+            
+            <div class="platforms-grid">
+                <!-- Knowledge Curation Card -->
+                <div class="platform-card">
+                    <div class="platform-icon learn-icon">
+                        <svg viewBox="0 0 100 100" width="60" height="60">
+                            <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="20" y1="30" x2="80" y2="70" stroke="currentColor" stroke-width="2"/>
+                            <line x1="80" y1="30" x2="20" y2="70" stroke="currentColor" stroke-width="2"/>
+                            <rect x="45" y="45" width="10" height="10" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="platform-keyword">•LEARN•</div>
+                    <h3 class="platform-title">Knowledge Curation</h3>
+                    <p class="platform-description">Curations of the world's best knowledge for entrepreneurs</p>
+                    <button class="platform-button">Go to platform</button>
+                </div>
+
+                <!-- Agency Card -->
+                <div class="platform-card">
+                    <div class="platform-icon earn-icon">
+                        <svg viewBox="0 0 100 100" width="60" height="60">
+                            <line x1="20" y1="20" x2="80" y2="80" stroke="currentColor" stroke-width="4"/>
+                            <line x1="80" y1="20" x2="20" y2="80" stroke="currentColor" stroke-width="4"/>
+                            <circle cx="50" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="30" y1="40" x2="70" y2="60" stroke="currentColor" stroke-width="2"/>
+                            <line x1="70" y1="40" x2="30" y2="60" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="platform-keyword">•EARN•</div>
+                    <h3 class="platform-title">Aretaxia Agency</h3>
+                    <p class="platform-description">Hire talent, find gigs, jobs and projects to work on</p>
+                    <a href="agency.html" class="platform-button">Go to platform</a>
+                </div>
+
+                <!-- Sandbox Card -->
+                <div class="platform-card">
+                    <div class="platform-icon build-icon">
+                        <svg viewBox="0 0 100 100" width="60" height="60">
+                            <polygon points="50,15 75,35 75,65 50,85 25,65 25,35" fill="none" stroke="currentColor" stroke-width="3"/>
+                            <polygon points="50,25 65,35 65,55 50,65 35,55 35,35" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="50" cy="50" r="8" fill="currentColor"/>
+                            <circle cx="50" cy="50" r="3" fill="white"/>
+                            <line x1="30" y1="40" x2="70" y2="60" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="platform-keyword">•BUILD•</div>
+                    <h3 class="platform-title">The Sandbox</h3>
+                    <p class="platform-description">Imagine, prototype and build your idea alongside others</p>
+                    <a href="sandbox.html" class="platform-button">Go to platform</a>
+                </div>
+
+                <!-- Launchpad Card -->
+                <div class="platform-card">
+                    <div class="platform-icon ship-icon">
+                        <svg viewBox="0 0 100 100" width="60" height="60">
+                            <polygon points="50,10 80,50 50,90 20,50" fill="none" stroke="currentColor" stroke-width="3"/>
+                            <polygon points="50,25 70,50 50,75 30,50" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="50" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="25" y1="40" x2="75" y2="60" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="platform-keyword">•SHIP•</div>
+                    <h3 class="platform-title">The Launchpad</h3>
+                    <p class="platform-description">Fully launch your idea and scale it to the next level</p>
+                    <button class="platform-button">Go to platform</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community-section">
+        <div class="container">
+            <h2 class="section-title">Community</h2>
+        </div>
+    </section>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="authTitle">
+    <div class="modal-content" style="width:min(460px,92vw)">
+      <button class="modal-close" id="closeAuth">✕</button>
+      <h3 id="authTitle">Welcome</h3>
+      <p class="section-sub" style="margin:6px 0 12px">Sign in to access member-only features.</p>
+      <form id="authForm" class="stack">
+        <label>Email</label>
+        <input class="input" type="email" name="email" placeholder="you@example.com" required />
+        <label>Password</label>
+        <input class="input" type="password" name="password" placeholder="••••••••" required />
+        <div class="form-actions">
+          <button id="authSignIn" class="btn" type="submit">Sign in</button>
+          <button id="authSignUp" class="btn" type="button">Create account</button>
+          <div id="authMsg" class="form-message" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Supabase and Auth scripts -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script>
+    (function(){
+      if (typeof supabase === 'undefined') {
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+        s.onload = function(){ if (window.ensureSb) window.ensureSb(); };
+        document.currentScript.parentNode.insertBefore(s, document.currentScript.nextSibling);
+      }
+    })();
+  </script>
+  <!-- Global Chat UI -->
+  <aside id="chatDrawer" class="chat-drawer" aria-hidden="true" role="dialog" aria-labelledby="chatTitle">
+    <div class="chat-panel">
+    <div class="chat-header">
+      <div class="chat-peer">
+        <div id="chatPeerAvatar" class="chat-avatar">?</div>
+        <div>
+          <div id="chatPeerName" class="chat-name">Direct Messages</div>
+          <div id="chatPeerSub" class="chat-sub">You’re chatting with <span id="chatTitle">—</span></div>
+        </div>
+      </div>
+      <button id="chatClose" class="modal-close">✕</button>
+    </div>
+    <div class="chat-body">
+      <div class="chat-sidebar">
+        <div class="chat-start">
+          <form id="chatStartForm">
+            <input id="chatStartEmail" class="input" type="email" placeholder="Start chat by email" />
+            <button class="btn btn-small" type="submit">Start</button>
+          </form>
+        </div>
+        <div id="chatConvos" class="chat-convos"></div>
+      </div>
+      <div class="chat-thread">
+        <div class="chat-topbar">
+          <div class="chat-search">
+            <input id="chatUserSearch" class="input" type="text" placeholder="Search for members" />
+            <div id="chatUserResults" class="chat-results" hidden></div>
+          </div>
+        </div>
+        <div id="chatThread" class="chat-messages"></div>
+        <div class="chat-input">
+          <div id="chatError" class="form-message" style="align-self:center"></div>
+          <textarea id="chatInput" class="input" rows="2" placeholder="Write a message..."></textarea>
+          <button id="chatSend" class="btn">Send</button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </aside>
+
+  <script src="supabase.js"></script>
+  <script src="auth.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>
